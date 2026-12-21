@@ -16,9 +16,12 @@ python src/data_processing.py # Part 1 only
 python -m unittest discover tests
 
 # optional: re-run the AI live through the Claude API
-export ANTHROPIC_API_KEY=...        # Windows: set ANTHROPIC_API_KEY=...
-python src/main.py --live           # falls back to saved outputs if the call fails
+#   1. copy .env.example to .env and paste your key after ANTHROPIC_API_KEY=
+#   2. run (asks y/n before spending; falls back to saved outputs on any error)
+python src/main.py --live
 ```
+
+**Live API limits (in `src/config.py`):** cheapest model by default (`claude-haiku-5-5`), max 6,000 reply tokens per call, 2 calls per run, max 6 calls per day. Every call's token usage is logged to `ai/outputs/api_usage_log.csv`. The key lives only in `.env`, which git ignores.
 
 Requires Python 3.8+.
 

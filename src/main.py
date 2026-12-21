@@ -8,7 +8,8 @@ Runs the full workflow:
 
 Usage (from the project folder):
     python src/main.py            run everything with the saved AI outputs
-    python src/main.py --live     call the Claude API (needs ANTHROPIC_API_KEY)
+    python src/main.py --live     call the Claude API (key in .env, asks before spending)
+    python src/main.py --live --yes   same, without the y/n question
     python src/main.py --menu     interactive menu
 """
 
@@ -21,8 +22,29 @@ import data_processing
 import report
 
 
-def run_pipeline(live=False, show_table=True):
+def confirm_live_run(auto_yes=False):
+    """Show the limits and ask before spending API credit."""
+    ai_analysis.load_env_file()
+    used = ai_analysis.calls_made_today()
+    model = __import__("os").environ.get("CLAUDE_MODEL", config.DEFAULT_MODEL)
+    print(f"\n[LIVE] Model {model}, {config.MAX_CALLS_PER_RUN} API calls, max "
+          f"{config.MAX_TOKENS_PER_CALL} reply tokens each. Used today: {used}/{config.MAX_CALLS_PER_DAY}.")
+    if used + config.MAX_CALLS_PER_RUN > config.MAX_CALLS_PER_DAY:
+        print("[LIVE] Daily limit would be exceeded - running with saved outputs instead.")
+        return False
+    if auto_yes:
+        return True
+    try:
+        answer = input("Continue with the live API run? (y/n): ").strip().lower()
+    except EOFError:
+        answer = "n"
+    return answer == "y"
+
+
+def run_pipeline(live=False, show_table=True, auto_yes=False):
     """Run every step and return a dictionary with all results."""
+    if live and not confirm_live_run(auto_yes):
+        live = False
     print("\n[1/6] Loading and processing customer records with Python ...")
     records, stats, warnings = data_processing.run_part1(show_table=show_table)
     if not records:
@@ -161,6 +183,6 @@ if __name__ == "__main__":
         if "--menu" in arguments:
             menu()
         else:
-            run_pipeline(live="--live" in arguments)
+            run_pipeline(live="--live" in arguments, auto_yes="--yes" in arguments)
     except KeyboardInterrupt:
         print("\nStopped by user.")

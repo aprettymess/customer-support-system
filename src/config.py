@@ -110,3 +110,16 @@ MODERATE_THRESHOLD = 2
 # Ratings outside this range are treated as invalid
 MIN_RATING = 1
 MAX_RATING = 5
+
+# ---------------------------------------------------------------------------
+# Live AI (Claude API) settings and usage limits
+# ---------------------------------------------------------------------------
+# The API key is read from a file called ".env" in the project folder
+# (never from the code, and .env is in .gitignore so it is never committed).
+ENV_FILE = os.path.join(PROJECT_DIR, ".env")
+API_USAGE_LOG = os.path.join(PROJECT_DIR, "ai", "outputs", "api_usage_log.csv")
+
+DEFAULT_MODEL = "claude-haiku-5-5"   # cheapest model; change in .env with CLAUDE_MODEL=
+MAX_TOKENS_PER_CALL = 6000           # hard cap on the length of each AI reply
+MAX_CALLS_PER_RUN = 2                # one analysis call + one replies call
+MAX_CALLS_PER_DAY = 6                # i.e. at most 3 live runs a day

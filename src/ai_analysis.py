@@ -12,6 +12,7 @@ ai_analysis.py  (Part 2 - AI based customer support analysis)
 """
 
 import csv
+import datetime
 import json
 import os
 import urllib.error
@@ -138,17 +139,69 @@ def extract_json(text):
     return json.loads(text[start:end + 1])
 
 
-def call_claude(prompt, max_tokens=8000):
+def load_env_file(file_path=config.ENV_FILE):
+    """Read KEY=VALUE lines from the .env file into os.environ.
+    Values already set in the environment are not overwritten.
+    The key is never printed."""
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line == "" or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip().strip('"').strip("'")
+                if key and value and key not in os.environ:
+                    os.environ[key] = value
+    except FileNotFoundError:
+        pass
+
+
+def calls_made_today(log_file=config.API_USAGE_LOG):
+    """Count API calls already logged today (for the daily limit)."""
+    today = datetime.date.today().isoformat()
+    count = 0
+    try:
+        with open(log_file, "r", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if row.get("date") == today:
+                    count += 1
+    except FileNotFoundError:
+        pass
+    return count
+
+
+def log_api_usage(model, prompt_name, usage, log_file=config.API_USAGE_LOG):
+    """Append one line per API call: date, time, model, prompt, tokens used."""
+    new_file = not os.path.exists(log_file)
+    with open(log_file, "a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        if new_file:
+            writer.writerow(["date", "time", "model", "prompt", "input_tokens", "output_tokens"])
+        now = datetime.datetime.now()
+        writer.writerow([now.date().isoformat(), now.strftime("%H:%M:%S"), model, prompt_name,
+                         usage.get("input_tokens", 0), usage.get("output_tokens", 0)])
+
+
+def call_claude(prompt, prompt_name="prompt", max_tokens=config.MAX_TOKENS_PER_CALL):
     """Send one prompt to the Claude API and return the reply text.
 
-    Needs the environment variable ANTHROPIC_API_KEY. The model can be changed
-    with CLAUDE_MODEL. temperature=0 makes answers as repeatable as possible.
+    Needs ANTHROPIC_API_KEY (from the .env file or the environment).
+    Model: CLAUDE_MODEL in .env, default config.DEFAULT_MODEL (cheapest).
+    Limits: max_tokens per reply, and config.MAX_CALLS_PER_DAY calls per day.
+    temperature=0 makes answers as repeatable as possible.
     """
+    load_env_file()
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if api_key == "":
-        raise RuntimeError("ANTHROPIC_API_KEY is not set")
+    if api_key == "" or "paste" in api_key.lower():
+        raise RuntimeError("ANTHROPIC_API_KEY is not set - put it in the .env file")
+    used_today = calls_made_today()
+    if used_today >= config.MAX_CALLS_PER_DAY:
+        raise RuntimeError(f"daily limit reached ({used_today}/{config.MAX_CALLS_PER_DAY} calls today)")
+    model = os.environ.get("CLAUDE_MODEL", config.DEFAULT_MODEL)
     body = {
-        "model": os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5"),
+        "model": model,
         "max_tokens": max_tokens,
         "temperature": 0,
         "messages": [{"role": "user", "content": prompt}],
@@ -165,6 +218,9 @@ def call_claude(prompt, max_tokens=8000):
     )
     with urllib.request.urlopen(request, timeout=180) as response:
         reply = json.loads(response.read().decode("utf-8"))
+    log_api_usage(model, prompt_name, reply.get("usage", {}))
+    if reply.get("stop_reason") == "max_tokens":
+        print(f"[AI] Warning: reply was cut off at {max_tokens} tokens")
     parts = [block.get("text", "") for block in reply.get("content", []) if block.get("type") == "text"]
     return "".join(parts)
 
@@ -175,12 +231,15 @@ def get_ai_output(prompt_file, saved_file, live_file, rows, live=False, selected
     if live:
         try:
             print(f"[AI] Calling Claude API with {prompt_file} ...")
-            reply_text = call_claude(build_prompt(prompt_file, rows, selected_refs))
+            reply_text = call_claude(build_prompt(prompt_file, rows, selected_refs), prompt_file)
             data = extract_json(reply_text)
             with open(live_file, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
             print(f"[AI] Live output saved to {live_file}")
             return data, "Claude API (live run, temperature 0)"
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", "replace")[:300]
+            print(f"[AI] API error {error.code}: {detail}; using saved output instead.")
         except (RuntimeError, ValueError, urllib.error.URLError, json.JSONDecodeError) as error:
             print(f"[AI] Live mode failed ({error}); using saved output instead.")
     data = load_json(saved_file)
