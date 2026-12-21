@@ -1,0 +1,26 @@
+customer_id,customer_name,email,phone,city,channel,query_category,complaint_priority,rating,complaint
+C101,Ayesha Khan,ayesha.khan@example.pk,0301-5550101,Lahore,Email,Payment,High,1,"I was charged twice for order #4521 - Rs 8,500 deducted two times from my JazzCash account. I need a refund immediately, this is unacceptable!!"
+C102,Bilal Ahmed,bilal.ahmed@example.pk,0302-5550102,Karachi,Phone,Delivery,Moderate,2,My order was supposed to arrive on Monday but it has been 6 days and the courier tracking has not updated. Please tell me where my parcel is.
+C103,Fatima Noor,fatima.noor@example.pk,0303-5550103,Islamabad,Chat,Product Defect,High,1,The electric kettle I bought started giving off smoke the first time I used it. This is dangerous. I want a replacement or full refund.
+C104,  usman tariq ,usman.t@example.pk,0304-5550104,Rawalpindi,Email,Customer Service,low,3,I called your helpline twice and waited 20 minutes each time.   Nobody picked up. Not a big deal but please improve.
+C105,Hina Malik,hina.malik@example.pk,0305-5550105,Multan,App,Account,Moderate,3,I cannot log in to my account. The OTP code never arrives on my phone 0305-5550105. I have tried 5 times.
+C106,Ali Raza,ali.raza@example.pk,0306-5550106,Faisalabad,Email,Payment,URGENT,1,Refund for my cancelled order was promised in 7 days but it has been 3 weeks. Card ending 4417. I will go to consumer court if this is not resolved.
+C107,Sana Javed,sana.javed@example.pk,0307-5550107,Lahore,Chat,Delivery,Low,4,"Delivery came one day late, but the rider was polite. Just letting you know."
+C108,Hamza Sheikh,hamza.sheikh@example.pk,0308-5550108,Karachi,Phone,Product Defect, Moderate ,2,The left earbud of my wireless earphones stopped working after 2 weeks. Is it covered under warranty?
+C109,Zainab Abbas,zainab.abbas@example.pk,0309-5550109,Peshawar,Email,Customer Service,High,1,Your support agent was very rude to me on the phone and hung up when I asked for a manager. I expect an apology.
+C110,Omar Farooq,omar.farooq@example.pk,0310-5550110,Quetta,App,Account,Low,4,My saved address is still showing my old city. How can I change it in my profile?
+C111,Mariam Siddiqui,mariam.s@example.pk,0311-5550111,Islamabad,Email,Customer Service,Moderate,2,The app showed a discount of Rs 500 with promo code WINTER but the final bill did not apply it. Please adjust the amount.
+C112,Kashif Iqbal,kashif.iqbal@example.pk,0312-5550112,Hyderabad,Phone,Delivery,High,1,"Order shows as delivered but I never received it! It is a Rs 15,000 phone. Someone else signed for it. I need this sorted out urgently."
+C113,Rabia Aslam,rabia.aslam@example.pk,0313-5550113,Sialkot,Chat,Product Defect,Low,five,The colour of the shirt is slightly different from the picture on the website. Not a major issue.
+C114,Faisal Mehmood,faisal.m@example.pk,0314-5550114,Lahore,Email,Payment,High,1,"Money was deducted from my bank account but the order failed and was never placed. Rs 12,300 gone. Please refund ASAP."
+C115,Nida Hussain,nida.hussain@example.pk,0315-5550115,Karachi,App,Customer Service,Moderate,2,I sent three emails about my return and got only automated replies. No real person has responded in 5 days.
+C116,Tariq Jamil,tariq.jamil@example.pk,0316-5550116,Gujranwala,Phone,Delivery,Moderate,,"The courier called and said the parcel is held at the warehouse because of a wrong address, but my address is correct. Please arrange redelivery."
+C117,Saba Qureshi,saba.qureshi@example.pk,0317-5550117,Islamabad,Email,Delivery,High,1,Received a broken microwave - the glass door was shattered inside the box. Also the delivery rider refused to wait while I checked it.
+C118,Imran Shah,imran.shah@example.pk,0318-5550118,Rawalpindi,Chat,Account,High,1,Someone changed the password of my account and placed an order with my saved card. I did not make this order. Please block my account now!
+C119,Amna Butt,amna.butt@example.pk,0319-5550119,Lahore,App,Delivery,Low,5,Can I change my delivery time slot to evening? I will not be home in the morning.
+C120,Zeeshan Ali,zeeshan.ali@example.pk,0320-5550120,Multan,Email,Payment,Low,3,I paid cash on delivery but did not receive a receipt or invoice. Can you email it to me?
+C121,Sadia Rehman,sadia.rehman@example.pk,0321-5550121,Karachi,Phone,Product Defect,Moderate,2,The blender jar is leaking from the bottom. I have used it only three times.
+C122,Waqas Akram,waqas.akram@example.pk,0322-5550122,Faisalabad,Chat,Delivery,High,1,This is the third time my order is delayed. I ordered medicines for my mother and they are still not here after 10 days. This is urgent.
+C123,Laiba Anwar,laiba.anwar@example.pk,0323-5550123,Islamabad,Email,Customer Service,Low,4,The chat agent solved my issue but it took 3 transfers between departments. Could be faster.
+C124,Noman Ijaz,noman.ijaz@example.pk,0324-5550124,Peshawar,App,Payment,Moderate,3.0,"I was charged a Rs 250 delivery fee even though the website says free delivery above Rs 2,000. My order was Rs 3,400."
+C125,,,,Lahore,Email,Payment,High,2,

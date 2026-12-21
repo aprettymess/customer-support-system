@@ -1,0 +1,25 @@
+customer_id,customer_name,city,channel,stated_category,python_category,category_confidence,category_mismatch,stated_priority,priority_score,python_priority,is_urgent,rating,word_count,complaint_masked
+C101,Ayesha Khan,Lahore,Email,Payment,Payment,High,False,High,9,High,True,1,25,"I was charged twice for order #4521 - Rs 8,500 deducted two times from my JazzCash account. I need a refund immediately, this is unacceptable!"
+C102,Bilal Ahmed,Karachi,Phone,Delivery,Delivery,High,False,Moderate,2,Moderate,False,2,28,My order was supposed to arrive on Monday but it has been 6 days and the courier tracking has not updated. Please tell me where my parcel is.
+C103,Fatima Noor,Islamabad,Chat,Product Defect,Product Defect,Medium,False,High,10,High,True,1,25,The electric kettle I bought started giving off smoke the first time I used it. This is dangerous. I want a replacement or full refund.
+C104,Usman Tariq,Rawalpindi,Email,Customer Service,Customer Service,High,False,Low,0,Low,False,3,21,I called your helpline twice and waited 20 minutes each time. Nobody picked up. Not a big deal but please improve.
+C105,Hina Malik,Multan,App,Account,Account,High,False,Moderate,2,Moderate,False,3,21,I cannot log in to my account. The OTP code never arrives on my phone [PHONE]. I have tried 5 times.
+C106,Ali Raza,Faisalabad,Email,Payment,Payment,High,False,High,7,High,True,1,30,Refund for my cancelled order was promised in 7 days but it has been 3 weeks. Card ending [CARD]. I will go to consumer court if this is not resolved.
+C107,Sana Javed,Lahore,Chat,Delivery,Delivery,High,False,Low,-1,Low,False,4,14,"Delivery came one day late, but the rider was polite. Just letting you know."
+C108,Hamza Sheikh,Karachi,Phone,Product Defect,Product Defect,High,False,Moderate,2,Moderate,False,2,17,The left earbud of my wireless earphones stopped working after 2 weeks. Is it covered under warranty?
+C109,Zainab Abbas,Peshawar,Email,Customer Service,Customer Service,High,False,High,5,High,True,1,24,Your support agent was very rude to me on the phone and hung up when I asked for a manager. I expect an apology.
+C110,Omar Farooq,Quetta,App,Account,Account,High,False,Low,0,Low,False,4,17,My saved address is still showing my old city. How can I change it in my profile?
+C111,Mariam Siddiqui,Islamabad,Email,Customer Service,Payment,High,True,Moderate,2,Moderate,False,2,24,The app showed a discount of Rs 500 with promo code WINTER but the final bill did not apply it. Please adjust the amount.
+C112,Kashif Iqbal,Hyderabad,Phone,Delivery,Delivery,Medium,False,High,10,High,True,1,26,"Order shows as delivered but I never received it! It is a Rs 15,000 phone. Someone else signed for it. I need this sorted out urgently."
+C113,Rabia Aslam,Sialkot,Chat,Product Defect,Product Defect,High,False,Low,0,Low,False,,18,The colour of the shirt is slightly different from the picture on the website. Not a major issue.
+C114,Faisal Mehmood,Lahore,Email,Payment,Payment,High,False,High,7,High,True,1,21,"Money was deducted from my bank account but the order failed and was never placed. Rs 12,300 gone. Please refund ASAP."
+C115,Nida Hussain,Karachi,App,Customer Service,Customer Service,High,False,Moderate,2,Moderate,False,2,20,I sent three emails about my return and got only automated replies. No real person has responded in 5 days.
+C116,Tariq Jamil,Gujranwala,Phone,Delivery,Delivery,High,False,Moderate,2,Moderate,False,,25,"The courier called and said the parcel is held at the warehouse because of a wrong address, but my address is correct. Please arrange redelivery."
+C117,Saba Qureshi,Islamabad,Email,Delivery,Delivery,Low,False,High,5,High,True,1,24,Received a broken microwave - the glass door was shattered inside the box. Also the delivery rider refused to wait while I checked it.
+C118,Imran Shah,Rawalpindi,Chat,Account,Account,High,False,High,11,High,True,1,26,Someone changed the password of my account and placed an order with my saved card. I did not make this order. Please block my account now!
+C119,Amna Butt,Lahore,App,Delivery,Delivery,High,False,Low,0,Low,False,5,17,Can I change my delivery time slot to evening? I will not be home in the morning.
+C120,Zeeshan Ali,Multan,Email,Payment,Payment,High,False,Low,1,Low,False,3,19,I paid cash on delivery but did not receive a receipt or invoice. Can you email it to me?
+C121,Sadia Rehman,Karachi,Phone,Product Defect,Product Defect,Medium,False,Moderate,2,Moderate,False,2,15,The blender jar is leaking from the bottom. I have used it only three times.
+C122,Waqas Akram,Faisalabad,Chat,Delivery,Delivery,High,False,High,9,High,True,1,27,This is the third time my order is delayed. I ordered medicines for my mother and they are still not here after 10 days. This is urgent.
+C123,Laiba Anwar,Islamabad,Email,Customer Service,Customer Service,High,False,Low,-1,Low,False,4,16,The chat agent solved my issue but it took 3 transfers between departments. Could be faster.
+C124,Noman Ijaz,Peshawar,App,Payment,Payment,Medium,False,Moderate,2,Moderate,False,3,23,"I was charged a Rs 250 delivery fee even though the website says free delivery above Rs 2,000. My order was Rs 3,400."
