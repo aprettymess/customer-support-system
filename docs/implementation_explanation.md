@@ -1,5 +1,9 @@
 # Brief Explanation of the Implementation
 
+**AI Powered Customer Support and Issue Management System**  
+Muhammad Ramish Saeed · Trainee ID TRN-2026-005135 · PSEB-FDE-General-01  
+Repository: https://github.com/aprettymess/customer-support-system
+
 ## What was built
 
 A Customer Support and Issue Management System for a Pakistani online store. It reads customer complaints, cleans and classifies them with Python, gets a second opinion and draft replies from an AI tool (Claude) using only anonymised data, checks the AI's work against the original complaints, compares the two approaches, and writes a management report.

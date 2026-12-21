@@ -1,7 +1,8 @@
 # AI Powered Customer Support and Issue Management System
 
 PSEB FDE Track: Technical Readiness Assessment
-**Muhammad Ramish Saeed** · Trainee ID TRN-2026-005135 · Cohort PSEB-FDE-General-01
+**Muhammad Ramish Saeed** · Trainee ID TRN-2026-005135 · Cohort PSEB-FDE-General-01  
+Repository: https://github.com/aprettymess/customer-support-system
 
 A Python system that processes customer complaints for an online store, classifies them by category and priority, uses an AI tool (Claude) on anonymised data for deeper analysis and draft replies, verifies the AI's output against the original data, compares the two approaches, and produces a management report.
 
