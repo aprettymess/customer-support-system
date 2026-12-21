@@ -6,7 +6,7 @@
 2. **One shared definition of priority.** The Python score rules and the AI prompt use the same meaning of High / Moderate / Low (money, safety, security, legal threat, repeated failure = High). This is why agreement went from 16/24 to 24/24 after the rules were aligned.
 3. **Fixed, versioned prompts.** Prompts are files in `ai/prompts/` (v1, v2, v3). Nobody types an ad-hoc prompt; the exact filled prompt is saved (`*_FILLED.txt`).
 4. **Fixed output format.** The AI must return JSON with a fixed list of allowed categories and priorities, so answers can be compared run to run.
-5. **Temperature 0** in live API mode (`call_claude`) to reduce randomness.
+5. **No sampling settings to rely on.** The live API run showed the current model rejects a `temperature` setting, so consistency comes from the fixed prompt, the JSON schema and Python verification instead.
 6. **Saved outputs.** The verified AI output is stored and reused; the report does not change unless someone deliberately re-runs the AI.
 7. **Disagreement = signal, not noise.** When Python and AI differ, the case goes to a human, and the outcome becomes a new keyword or rule (e.g. "sparks" from the consistency test).
 
@@ -33,11 +33,12 @@
 | **Exposure of sensitive information** | Sending names, phones, card digits to an external AI service | Only anonymised R-codes and masked text are shared; `privacy_check` blocks the run if anything leaks; e-mail/phone removed from processed file |
 | **Unauthorised promises** | AI promising a refund "today" or compensation | Prompt forbids promises; `verify_responses` flags promise words; human approval |
 | **Wrong priority → urgent case missed** | Safety complaint labelled Low | Python rules run first and independently; any High from either side is treated as High |
-| **Inconsistency between runs** | Same complaint gets a different category next time | Saved outputs, temperature 0, JSON schema, Python baseline |
+| **Inconsistency between runs** | Same complaint gets a different category next time | Saved outputs, fixed prompts, JSON schema, Python baseline |
 | **Bias / tone problems** | Cold or defensive replies to angry customers | Tone rules in prompt v3; agent edits before sending |
 | **Over-reliance by staff** | Agents stop reading complaints | Report shows disagreements and uncertainties explicitly; AI labelled "second opinion" |
 | **Prompt injection** | A complaint containing "ignore previous instructions…" | Complaints are inserted as data under a DATA heading; output must match the JSON schema and pass verification, otherwise it is rejected |
-| **Service outage / API failure** | No internet or no API key | Live mode falls back to saved outputs; Python part works fully offline |
+| **Service outage / API failure** | No internet, no API key, a rejected request or a cut-off reply | Live mode falls back to the verified saved outputs; the Python part works fully offline. Seen in practice: the first live run was rejected (deprecated `temperature` setting) and the analysis reply was cut off at the 6,000-token cap. Both times the system fell back safely |
+| **Uncontrolled API cost** | Repeated or runaway calls | Cheapest model by default, token cap per reply, 2 calls per run, 6 calls per day, y/n confirmation, token usage log; key kept in `.env` (not in git) |
 | **Legal/compliance** | Data protection rules for customer data | Data minimisation (only what is needed), masking, no customer identity shared |
 
 ## 4. Expanding into an AI assistant for support employees

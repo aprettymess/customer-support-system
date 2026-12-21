@@ -6,7 +6,7 @@ ai_analysis.py  (Part 2 - AI based customer support analysis)
 2. Builds the final prompt from the prompt template.
 3. Gets the AI output in one of two ways:
      * saved mode (default): reads the AI output that was produced in the
-       Claude chat interface and saved in ai/outputs/
+       Claude session in Claude Code and saved in ai/outputs/
      * live mode (optional): calls the Claude API if ANTHROPIC_API_KEY is set
 4. Verifies the AI output against the original customer data.
 """
@@ -190,7 +190,8 @@ def call_claude(prompt, prompt_name="prompt", max_tokens=config.MAX_TOKENS_PER_C
     Needs ANTHROPIC_API_KEY (from the .env file or the environment).
     Model: CLAUDE_MODEL in .env, default config.DEFAULT_MODEL (cheapest).
     Limits: max_tokens per reply, and config.MAX_CALLS_PER_DAY calls per day.
-    temperature=0 makes answers as repeatable as possible.
+    (No temperature setting: newer models reject it; the fixed prompt,
+    JSON schema and verification keep results consistent instead.)
     """
     load_env_file()
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
@@ -203,7 +204,6 @@ def call_claude(prompt, prompt_name="prompt", max_tokens=config.MAX_TOKENS_PER_C
     body = {
         "model": model,
         "max_tokens": max_tokens,
-        "temperature": 0,
         "messages": [{"role": "user", "content": prompt}],
     }
     request = urllib.request.Request(
@@ -232,11 +232,13 @@ def get_ai_output(prompt_file, saved_file, live_file, rows, live=False, selected
         try:
             print(f"[AI] Calling Claude API with {prompt_file} ...")
             reply_text = call_claude(build_prompt(prompt_file, rows, selected_refs), prompt_file)
+            with open(live_file.replace(".json", "_raw.txt"), "w", encoding="utf-8") as f:
+                f.write(reply_text)              # keep the exact reply for checking
             data = extract_json(reply_text)
             with open(live_file, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
             print(f"[AI] Live output saved to {live_file}")
-            return data, "Claude API (live run, temperature 0)"
+            return data, "Claude API (live run)"
         except urllib.error.HTTPError as error:
             detail = error.read().decode("utf-8", "replace")[:300]
             print(f"[AI] API error {error.code}: {detail}; using saved output instead.")
@@ -350,3 +352,12 @@ def write_prompt_files(rows, selected_refs):
         name = template.replace(".md", "_FILLED.txt")
         with open(os.path.join(config.PROMPT_DIR, name), "w", encoding="utf-8") as f:
             f.write(full_prompt)
+
+
+def load_usage_log(log_file=config.API_USAGE_LOG):
+    """Return the logged API calls as a list of dicts (empty if no log)."""
+    try:
+        with open(log_file, "r", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []

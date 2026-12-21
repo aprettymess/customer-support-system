@@ -88,7 +88,8 @@ def bar(count, scale=1):
 def build_report(records, stats, warnings, ai_data, ai_by_customer, ref_to_id,
                  comparison_rows, comparison_summary, python_ranking, critical_checked,
                  responses, analysis_issues, response_issues, ai_source,
-                 old_rules_agree=None, staff_rows=None, consistency=None):
+                 old_rules_agree=None, staff_rows=None, consistency=None,
+                 usage_log=None, live_responses=None, live_issues=None):
     """Return the full management report as one Markdown string."""
     today = datetime.date.today().strftime("%d %B %Y")
     total = stats["total"]
@@ -364,6 +365,40 @@ def build_report(records, stats, warnings, ai_data, ai_by_customer, ref_to_id,
         add("")
     add("Full prompt history and manual review: `ai/verification_log.md`.")
     add("")
+
+    # ---------------- 13. Live Claude API run ----------------
+    if usage_log:
+        add("## 13. Live Claude API run (consistency check)")
+        add("")
+        add("The main results above come from the AI analysis produced with Claude through Claude Code. The same "
+            "prompts were then sent to the Claude API with a project API key (`python src/main.py --live`) to check "
+            "that the workflow runs end to end and to compare the answers.")
+        add("")
+        add(md_table(["Date", "Time", "Model", "Prompt", "Input tokens", "Output tokens"],
+                     [[u["date"], u["time"], u["model"], u["prompt"], u["input_tokens"], u["output_tokens"]]
+                      for u in usage_log]))
+        total_in = sum(int(u["input_tokens"]) for u in usage_log)
+        total_out = sum(int(u["output_tokens"]) for u in usage_log)
+        add("")
+        add(f"Total: {len(usage_log)} API calls, {total_in:,} input tokens, {total_out:,} output tokens.")
+        add("")
+        for u in usage_log:
+            if "v2" in u["prompt"] and str(u["output_tokens"]) == "6000":
+                add("- **Analysis prompt (v2):** the reply reached the 6,000-token safety cap and was cut off, so "
+                    "its JSON was incomplete. Python rejected it and fell back to the verified saved analysis, so "
+                    "nothing unchecked reached the report. Fix: cap raised to 12,000 tokens and the raw reply is now "
+                    "saved for inspection.")
+        if live_responses:
+            count = len(live_responses.get("responses", []))
+            add(f"- **Reply prompt (v3):** succeeded. {count} replies returned, automatic checks found "
+                f"{len(live_issues or [])} problem(s). Saved in `ai/outputs/live_responses.json`.")
+            add("- **Live vs saved replies:** both sets cover the same 9 complaints, use the placeholders, avoid "
+                "promises and stay under 90 words. Differences found on manual review: the live replies used "
+                "free-text categories (e.g. 'Product Defect - Safety') instead of the five fixed ones; the live "
+                "C112 reply asks the customer to check with neighbours first, which may read as deflecting; the "
+                "live C118 reply does not tell the customer to contact their bank. The saved replies were kept as "
+                "the final drafts.")
+        add("")
     return "\n".join(lines)
 
 

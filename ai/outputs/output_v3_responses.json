@@ -1,6 +1,6 @@
 {
   "prompt_version": "v3",
-  "ai_tool": "Claude (claude.ai chat)",
+  "ai_tool": "Claude (via Claude Code)",
   "date": "2026-12-21",
   "responses": [
     {"ref": "R01", "category": "Payment", "tone": "apologetic, reassuring",

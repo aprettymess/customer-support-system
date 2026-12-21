@@ -96,6 +96,10 @@ def run_pipeline(live=False, show_table=True, auto_yes=False):
     old_rules_agree = comparison.agreement_with_threshold(records, ai_by_customer, 3)
     staff_rows = comparison.stated_vs_ai(records, ai_by_customer)
     consistency = comparison.consistency_test()
+    usage_log = ai_analysis.load_usage_log()
+    live_responses = ai_analysis.load_json(config.AI_LIVE_RESPONSES_FILE) \
+        if __import__("os").path.exists(config.AI_LIVE_RESPONSES_FILE) else None
+    live_issues = ai_analysis.verify_responses(live_responses, ai_rows) if live_responses else []
     print(f"    Category agreement: {comparison_summary['category_agree_pct']}%   "
           f"Priority agreement: {comparison_summary['priority_agree_pct']}%")
     for row in comparison_rows:
@@ -107,7 +111,8 @@ def run_pipeline(live=False, show_table=True, auto_yes=False):
     text = report.build_report(records, stats, warnings, ai_data, ai_by_customer, ref_to_id,
                                comparison_rows, comparison_summary, python_ranking, critical_checked,
                                responses, analysis_issues, response_issues, ai_source,
-                               old_rules_agree, staff_rows, consistency)
+                               old_rules_agree, staff_rows, consistency,
+                               usage_log, live_responses, live_issues)
     try:
         with open(config.REPORT_FILE, "w", encoding="utf-8") as f:
             f.write(text)

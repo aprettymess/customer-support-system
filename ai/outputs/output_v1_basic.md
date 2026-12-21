@@ -1,6 +1,6 @@
 # AI output — Prompt v1 (basic)
 
-- **AI tool:** Claude (claude.ai chat)
+- **AI tool:** Claude (via Claude Code)
 - **Prompt:** `ai/prompts/prompt_v1_basic.md` (filled version: `prompt_v1_basic_FILLED.txt`)
 - **Date:** 21 Dec 2026
 - **Input:** anonymised data (`data/ai_input_anonymised.csv`), 24 rows

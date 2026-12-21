@@ -22,7 +22,9 @@ A Customer Support and Issue Management System for a Pakistani online store. It 
 
 ## How AI was used
 
-- **Tool:** Claude (chat interface). The same prompts can be run through the Claude API (`--live`).
+- **Tools:** Claude, through **Claude Code**, for building the system and producing the main AI analysis and draft replies from the prompt files; and the **Claude API** with a project API key (`python src/main.py --live`) to run the same prompts from the program itself.
+- **API usage (logged in `ai/outputs/api_usage_log.csv`):** 2 calls on `claude-haiku-5-5`, 4,183 input and 9,743 output tokens. The replies call succeeded (9 replies, 0 automatic problems). The analysis reply hit the 6,000-token cap and was rejected by Python, which fell back to the verified saved analysis. The cap was then raised to 12,000.
+- **Cost limits:** cheapest model by default, token cap per reply, 2 calls per run, 6 per day, y/n confirmation; key kept in a git-ignored `.env` file.
 - **Privacy first:** the AI only receives reference codes (R01…) and masked text. Python runs a privacy check before sharing.
 - **Prompt refinement:** v1 (one-line prompt) gave free text with unsupported claims and no priorities. v2 added role, context, fixed categories, priority definitions, "no guessing", an evidence field and a JSON schema. v3 is a separate reply-writing prompt with strict no-promise rules.
 - **What the AI produced:** per-complaint category, secondary issue, priority, nature, evidence and customer expectation; recurring issues; top-3 critical issues; response templates; improvement areas; recommendations; its own uncertainties; and 9 draft replies for the High priority complaints.
@@ -34,8 +36,9 @@ A Customer Support and Issue Management System for a Pakistani online store. It 
 3. **Python vs AI comparison:** category 23/24 agree (C117 is a two-issue complaint), priority 24/24 agree after fixing the first version of the Python rules (which had 16/24 and produced no Moderate complaints). The fix came from this comparison.
 4. **Staff vs system:** two staff-entered categories differ from the text (C111, C117).
 5. **Manual review** (`ai/verification_log.md`): v1 had 4 unsupported/inconsistent conclusions, all removed in v2. v2/v3 caveats (assumed return policy, replies that describe actions as done) are flagged for agents.
-6. **Consistency test:** repeatable results; 3/5 paraphrases matched, and the 2 misses show missing keywords.
-7. **Unit tests:** 16 tests (`python -m unittest discover tests`), including tests that prove the verifier catches invented evidence and risky replies.
+6. **Live API run:** the same prompts sent through the Claude API. Live replies passed all automatic checks; manual comparison with the saved replies found 3 small wording issues (`ai/verification_log.md`, Iteration 4). A truncated analysis reply was caught and rejected.
+7. **Consistency test:** repeatable results; 3/5 paraphrases matched, and the 2 misses show missing keywords.
+8. **Unit tests:** 16 tests (`python -m unittest discover tests`), including tests that prove the verifier catches invented evidence and risky replies.
 
 ## Limitations
 

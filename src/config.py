@@ -120,6 +120,6 @@ ENV_FILE = os.path.join(PROJECT_DIR, ".env")
 API_USAGE_LOG = os.path.join(PROJECT_DIR, "ai", "outputs", "api_usage_log.csv")
 
 DEFAULT_MODEL = "claude-haiku-5-5"   # cheapest model; change in .env with CLAUDE_MODEL=
-MAX_TOKENS_PER_CALL = 6000           # hard cap on the length of each AI reply
+MAX_TOKENS_PER_CALL = 12000          # hard cap per AI reply (6000 cut off the full analysis JSON)
 MAX_CALLS_PER_RUN = 2                # one analysis call + one replies call
 MAX_CALLS_PER_DAY = 6                # i.e. at most 3 live runs a day

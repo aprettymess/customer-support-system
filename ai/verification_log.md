@@ -2,7 +2,7 @@
 
 This file records every prompt sent to the AI tool, what came back, how it was checked against the original customer data, and what was changed as a result.
 
-- **AI tool used:** Claude (claude.ai chat interface). The same prompts can be re-run through the Claude API with `python src/main.py --live`.
+- **AI tool used:** Claude, through Claude Code. The analysis and draft replies in `ai/outputs/output_v*` were produced with Claude in Claude Code from these exact prompt files. The same prompts were then run through the Claude API with a project API key (`python src/main.py --live`); see "Iteration 4" below.
 - **Data shared with the AI:** only `data/ai_input_anonymised.csv`: reference code (R01–R24), channel, staff category, staff priority, rating and complaint text with phone/card/e-mail values masked. **No** customer IDs, names, e-mails or phone numbers. Python runs `privacy_check()` before anything is shared and stops if any sensitive value is found.
 - **Mapping back:** the `R01 → C101` table exists only inside Python (`make_reference_map`). It is never sent to the AI.
 
@@ -105,9 +105,36 @@ This file records every prompt sent to the AI tool, what came back, how it was c
 
 ---
 
+## Iteration 4: live Claude API run (`python src/main.py --live`)
+
+**Purpose:** prove the workflow runs end to end against the API and compare a second, independent run with the main results.
+**Setup:** API key in `.env` (git-ignored); model `claude-haiku-5-5`; limits: 2 calls per run, 6 per day, token cap per reply, y/n confirmation; usage logged to `outputs/api_usage_log.csv`.
+
+| Attempt | What happened | Action |
+|---|---|---|
+| 1 | Both calls rejected: HTTP 400 "`temperature` is deprecated for this model" | Removed the `temperature` setting from `call_claude`. No tokens billed |
+| 2: analysis (v2) | 2,374 input / 6,000 output tokens; reply **cut off at the 6,000-token cap**, JSON incomplete → rejected by Python | Fell back to the verified saved analysis. Cap raised to 12,000; raw reply now saved to `live_*_raw.txt` |
+| 2: replies (v3) | 1,809 input / 3,743 output tokens; **succeeded** → `outputs/live_responses.json` | Verified (below) |
+
+**Automatic checks on the live replies:** 9/9 refs known, placeholder used, no risky promise words, all 58–69 words. **0 problems.**
+
+**Manual comparison: live vs saved replies**
+
+| Ref | Finding |
+|---|---|
+| All | Live categories are free text ("Product Defect - Safety", "Account Security - Fraud"), not our five categories. The v3 prompt does not force the list; acceptable for replies but noted |
+| R12 | Live reply asks the customer to "check with household members or neighbours" first, which may feel like deflecting the blame for a Rs 15,000 lost item |
+| R18 | Live reply says "We have asked our team to secure your account" (an action stated as done, same caveat as saved) and **omits advice to contact the bank** about the saved card |
+| R03, R17 | Both versions give the safety instruction first ("stop using", "do not use") ✔ |
+
+**Decision:** the saved replies stay the final drafts; the live run confirms the prompts give the same structure and safety behaviour on a second run, with small wording differences that a human reviewer would catch.
+
+---
+
 ## Summary of what verification caught
 
 - **v1:** 4 unsupported or inconsistent conclusions (courier blame, vouchers, more staff, 2FA already exists), 1 over-reach (recall), 1 understated severity (R18), unusable format.
 - **v2:** 0 automatic failures; 3 caveats (R17 category choice, R07 inflating delays, assumed return policy).
 - **v3:** 0 automatic failures; 3 replies describe actions that must be completed before sending.
+- **Live API run:** 1 rejected request (deprecated setting), 1 truncated reply safely rejected, 1 successful set of 9 replies with 0 automatic problems and 3 manual notes.
 - **Python rules:** comparing with the AI exposed a bug in the first version of the Python priority rules (threshold 3 gave **no Moderate complaints**; 16/24 agreement). Threshold changed to 2 → 24/24.

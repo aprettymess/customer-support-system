@@ -1,0 +1,59 @@
+{
+  "prompt_version": "v3",
+  "responses": [
+    {
+      "ref": "R01",
+      "category": "Payment",
+      "tone": "Apologetic, urgent",
+      "response": "Dear [CUSTOMER_NAME], we are sorry that you were charged twice for order [ORDER_ID]. We understand how frustrating this is. Your case has been escalated to our payments team, who are reviewing the duplicate deduction from your JazzCash account. We will confirm the next steps with you as soon as the review is complete. Thank you for your patience."
+    },
+    {
+      "ref": "R03",
+      "category": "Product Defect - Safety",
+      "tone": "Apologetic, safety-focused",
+      "response": "Dear [CUSTOMER_NAME], we are very sorry that your electric kettle gave off smoke during its first use. Your safety matters most. Please stop using the kettle immediately, unplug it, and keep it away from water and heat sources until we contact you. Your case has been escalated to our quality team, who are reviewing your request and will confirm the next steps shortly."
+    },
+    {
+      "ref": "R06",
+      "category": "Payment - Refund Delay",
+      "tone": "Apologetic, firm",
+      "response": "Dear [CUSTOMER_NAME], we sincerely apologise for the delay in refunding your cancelled order [ORDER_ID]. We understand that the promised timeframe has passed and that this is frustrating. Your case has been escalated to our payments team for an urgent review. We will confirm the next steps with you once the review is complete. We appreciate your patience while we resolve this."
+    },
+    {
+      "ref": "R09",
+      "category": "Customer Service - Staff Conduct",
+      "tone": "Apologetic, respectful",
+      "response": "Dear [CUSTOMER_NAME], we are truly sorry that our support agent was rude to you and ended the call when you asked for a manager. This is not the standard of service we expect. Your complaint has been escalated to our customer service leadership for review, and we will be in touch to confirm the next steps. Thank you for raising this with us."
+    },
+    {
+      "ref": "R12",
+      "category": "Delivery - Not Received",
+      "tone": "Apologetic, urgent",
+      "response": "Dear [CUSTOMER_NAME], we are very sorry that order [ORDER_ID] shows as delivered but you did not receive it. Please check with household members or neighbours who may have signed for it, and keep any delivery details handy. We have escalated this to our delivery investigations team as urgent, and they are reviewing the courier and signature records. We will confirm the next steps with you soon."
+    },
+    {
+      "ref": "R14",
+      "category": "Payment - Failed Order",
+      "tone": "Apologetic, concerned",
+      "response": "Dear [CUSTOMER_NAME], we are sorry that an amount was deducted from your bank account for an order that was never placed. We understand how concerning this is. Your case has been escalated to our payments team, who are reviewing the failed transaction and the deduction. Please keep your bank statement handy. We will confirm the next steps with you as soon as possible."
+    },
+    {
+      "ref": "R17",
+      "category": "Delivery - Damaged Item",
+      "tone": "Apologetic, supportive",
+      "response": "Dear [CUSTOMER_NAME], we are very sorry that your microwave arrived with a shattered glass door, and that the rider did not wait while you checked it. Please keep the box, packaging, and photos of the damage, and do not use the microwave. Your case for order [ORDER_ID] has been escalated to our delivery and quality team for review. We will confirm the next steps with you shortly."
+    },
+    {
+      "ref": "R18",
+      "category": "Account Security - Fraud",
+      "tone": "Urgent, reassuring",
+      "response": "Dear [CUSTOMER_NAME], we are very sorry to hear that your account password was changed and an order was placed without your knowledge. For your safety, please do not share any OTP or login codes with anyone. We have asked our team to secure your account and review order [ORDER_ID] immediately. Please change your password as soon as you regain access. We will contact you to confirm the next steps."
+    },
+    {
+      "ref": "R22",
+      "category": "Delivery - Urgent Medicine Delay",
+      "tone": "Apologetic, urgent",
+      "response": "Dear [CUSTOMER_NAME], we sincerely apologise that your order [ORDER_ID] has been delayed again and that your mother's medicines have still not arrived. We understand how urgent and distressing this is. Your case has been marked as high priority and escalated to our delivery team for immediate review. We will contact you to confirm the next steps as soon as possible."
+    }
+  ]
+}

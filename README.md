@@ -66,6 +66,7 @@ customer-support-system/
 | Priority | High 9 · Moderate 8 · Low 7 |
 | Python vs AI agreement | Category 23/24 · Priority 24/24 |
 | AI verification | 156 automatic checks, 0 failures; v1 output rejected (4 unsupported claims) |
+| Live Claude API run | 2 calls (claude-haiku-5-5, 4,183 in / 9,743 out tokens); replies verified, 0 problems |
 | Top 3 critical issues | 1) Payment errors & overdue refunds 2) Safety & account-security risks 3) Lost / repeatedly delayed deliveries |
 
 ## Submission checklist

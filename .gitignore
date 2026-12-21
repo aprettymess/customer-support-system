@@ -1,5 +1,3 @@
 __pycache__/
 *.pyc
 .env
-ai/outputs/live_*.json
-ai/outputs/api_usage_log.csv

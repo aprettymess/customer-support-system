@@ -14,7 +14,7 @@ flowchart TD
     F --> G{privacy_check<br/>any name/ID/email/phone?}
     G -->|yes| STOP[Stop, nothing sent]
     G -->|no| H[data/ai_input_anonymised.csv<br/>+ filled prompts]
-    H --> I[AI tool: Claude<br/>v2 analysis prompt, v3 reply prompt]
+    H --> I[AI tool: Claude via Claude Code<br/>+ Claude API live run<br/>v2 analysis prompt, v3 reply prompt]
     I --> J[Saved JSON outputs<br/>ai/outputs/]
     J --> K[verify_analysis + verify_responses<br/>evidence, labels, counts, risky promises]
     K --> L[Map R-codes back to customer IDs<br/>inside Python only]
