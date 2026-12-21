@@ -1,0 +1,85 @@
+{
+  "prompt_version": "v2",
+  "ai_tool": "Claude (claude.ai chat)",
+  "date": "2026-12-21",
+  "records": [
+    {"ref": "R01", "category": "Payment", "secondary_category": null, "priority": "High", "nature": "Customer was charged twice for one order through JazzCash.", "evidence": "charged twice", "customer_expectation": "Immediate refund of the duplicate charge"},
+    {"ref": "R02", "category": "Delivery", "secondary_category": null, "priority": "Moderate", "nature": "Order is 6 days late and courier tracking is not updating.", "evidence": "courier tracking has not updated", "customer_expectation": "Location of the parcel and a delivery date"},
+    {"ref": "R03", "category": "Product Defect", "secondary_category": null, "priority": "High", "nature": "Electric kettle gave off smoke on first use - safety hazard.", "evidence": "started giving off smoke", "customer_expectation": "Replacement or full refund"},
+    {"ref": "R04", "category": "Customer Service", "secondary_category": null, "priority": "Low", "nature": "Helpline calls went unanswered after long waits; customer says it is not a big deal.", "evidence": "Nobody picked up", "customer_expectation": "Faster helpline response in future"},
+    {"ref": "R05", "category": "Account", "secondary_category": null, "priority": "Moderate", "nature": "Customer cannot log in because the OTP never arrives.", "evidence": "The OTP code never arrives", "customer_expectation": "Working login / OTP delivery"},
+    {"ref": "R06", "category": "Payment", "secondary_category": null, "priority": "High", "nature": "Refund for a cancelled order is weeks overdue; customer threatens consumer court.", "evidence": "promised in 7 days but it has been 3 weeks", "customer_expectation": "Refund paid without further delay"},
+    {"ref": "R07", "category": "Delivery", "secondary_category": null, "priority": "Low", "nature": "Delivery was one day late; customer is giving feedback only.", "evidence": "Delivery came one day late", "customer_expectation": "Feedback acknowledged"},
+    {"ref": "R08", "category": "Product Defect", "secondary_category": null, "priority": "Moderate", "nature": "One earbud stopped working after two weeks.", "evidence": "stopped working after 2 weeks", "customer_expectation": "Warranty repair or replacement"},
+    {"ref": "R09", "category": "Customer Service", "secondary_category": null, "priority": "High", "nature": "Agent was rude and hung up when the customer asked for a manager.", "evidence": "very rude to me", "customer_expectation": "Apology and escalation to a manager"},
+    {"ref": "R10", "category": "Account", "secondary_category": null, "priority": "Low", "nature": "Customer wants to update the saved address in the profile.", "evidence": "How can I change it in my profile", "customer_expectation": "Instructions to change the address"},
+    {"ref": "R11", "category": "Payment", "secondary_category": null, "priority": "Moderate", "nature": "Promo code discount was shown but not applied to the final bill.", "evidence": "the final bill did not apply it", "customer_expectation": "Bill adjusted by the discount amount"},
+    {"ref": "R12", "category": "Delivery", "secondary_category": null, "priority": "High", "nature": "High-value order marked delivered but never received; someone else signed.", "evidence": "I never received it", "customer_expectation": "Investigation and the phone delivered or money returned"},
+    {"ref": "R13", "category": "Product Defect", "secondary_category": null, "priority": "Low", "nature": "Shirt colour differs slightly from the website picture.", "evidence": "slightly different from the picture", "customer_expectation": "Feedback noted (no action demanded)"},
+    {"ref": "R14", "category": "Payment", "secondary_category": null, "priority": "High", "nature": "Money deducted from bank account for an order that failed.", "evidence": "the order failed and was never placed", "customer_expectation": "Refund as soon as possible"},
+    {"ref": "R15", "category": "Customer Service", "secondary_category": null, "priority": "Moderate", "nature": "Return query has received only automated replies for 5 days.", "evidence": "got only automated replies", "customer_expectation": "A reply from a real person about the return"},
+    {"ref": "R16", "category": "Delivery", "secondary_category": null, "priority": "Moderate", "nature": "Parcel held at warehouse for a wrong address the customer says is correct.", "evidence": "held at the warehouse because of a wrong address", "customer_expectation": "Redelivery"},
+    {"ref": "R17", "category": "Product Defect", "secondary_category": "Delivery", "priority": "High", "nature": "Microwave arrived with a shattered glass door; rider would not wait for inspection.", "evidence": "the glass door was shattered", "customer_expectation": "Replacement or refund, and rider behaviour addressed"},
+    {"ref": "R18", "category": "Account", "secondary_category": "Payment", "priority": "High", "nature": "Account taken over; password changed and an unauthorised order placed with saved card.", "evidence": "I did not make this order", "customer_expectation": "Account blocked and the unauthorised order cancelled"},
+    {"ref": "R19", "category": "Delivery", "secondary_category": null, "priority": "Low", "nature": "Request to move the delivery slot to evening.", "evidence": "change my delivery time slot", "customer_expectation": "Delivery slot changed"},
+    {"ref": "R20", "category": "Payment", "secondary_category": null, "priority": "Low", "nature": "Cash-on-delivery customer did not get a receipt or invoice.", "evidence": "did not receive a receipt or invoice", "customer_expectation": "Invoice sent by e-mail"},
+    {"ref": "R21", "category": "Product Defect", "secondary_category": null, "priority": "Moderate", "nature": "Blender jar leaks after three uses.", "evidence": "leaking from the bottom", "customer_expectation": "Replacement or repair"},
+    {"ref": "R22", "category": "Delivery", "secondary_category": null, "priority": "High", "nature": "Third delay on an order of medicines, still not delivered after 10 days.", "evidence": "third time my order is delayed", "customer_expectation": "Urgent delivery of the medicines"},
+    {"ref": "R23", "category": "Customer Service", "secondary_category": null, "priority": "Low", "nature": "Issue solved but only after three transfers between departments.", "evidence": "3 transfers between departments", "customer_expectation": "Faster routing to the right team"},
+    {"ref": "R24", "category": "Payment", "secondary_category": null, "priority": "Moderate", "nature": "Delivery fee charged although the order qualified for free delivery.", "evidence": "charged a Rs 250 delivery fee", "customer_expectation": "Delivery fee reversed"}
+  ],
+  "recurring_issues": [
+    {"issue": "Customers charged incorrectly or waiting for money back", "refs": ["R01", "R06", "R11", "R14", "R24"], "count": 5},
+    {"issue": "Delayed, stuck or missing deliveries", "refs": ["R02", "R07", "R12", "R16", "R22"], "count": 5},
+    {"issue": "Products defective or damaged soon after purchase", "refs": ["R03", "R08", "R17", "R21"], "count": 4},
+    {"issue": "Hard to reach a helpful human in support", "refs": ["R04", "R09", "R15", "R23"], "count": 4},
+    {"issue": "Courier handover problems (wrong signer, wrong address, no inspection)", "refs": ["R12", "R16", "R17"], "count": 3},
+    {"issue": "Login and account-security problems", "refs": ["R05", "R18"], "count": 2}
+  ],
+  "critical_issues": [
+    {"rank": 1, "issue": "Payment errors and overdue refunds (money taken without a matching order or refund)", "refs": ["R01", "R06", "R14"], "why": "Direct financial loss for customers, lowest ratings (1/5), and one customer threatens consumer court."},
+    {"rank": 2, "issue": "Safety and security risks", "refs": ["R03", "R18"], "why": "A product that smoked can cause injury, and an account takeover with a saved card can cause further fraud if not blocked at once."},
+    {"rank": 3, "issue": "Lost or repeatedly delayed high-impact deliveries", "refs": ["R12", "R22"], "why": "A high-value phone was marked delivered but not received, and a medicine order has been delayed three times."}
+  ],
+  "response_templates": {
+    "Payment": "Dear [CUSTOMER_NAME], thank you for telling us about the charge on order [ORDER_ID]. We are sorry for the trouble. Our finance team is checking the transaction now and will confirm the correction and next steps with you by e-mail.",
+    "Delivery": "Dear [CUSTOMER_NAME], we are sorry that order [ORDER_ID] has not reached you as expected. We have raised it with our courier team and will share an updated status and delivery plan with you as soon as we have it.",
+    "Product Defect": "Dear [CUSTOMER_NAME], we are sorry the product you received is not working properly. Please stop using it. Our team will contact you to arrange a return and a replacement or refund under our return policy.",
+    "Customer Service": "Dear [CUSTOMER_NAME], thank you for your feedback and we apologise for the experience you had with our support team. Your case has been passed to a supervisor, who will contact you directly.",
+    "Account": "Dear [CUSTOMER_NAME], thank you for contacting us about your account. For your security we have flagged it for review. Our team will contact you to verify your identity and restore safe access."
+  },
+  "customer_expectations": [
+    "Money returned quickly and correctly when they are overcharged or an order fails",
+    "Accurate tracking and a clear delivery date",
+    "Replacement or refund for defective or damaged items without argument",
+    "A real person who answers and takes ownership of the problem",
+    "Fast protection when their account or card is misused",
+    "Respectful, polite communication"
+  ],
+  "improvement_areas": [
+    "Payment reconciliation and refund processing",
+    "Courier tracking updates and proof of delivery",
+    "Quality checks and packaging for electrical/fragile items",
+    "Support reachability (helpline answer rate, human e-mail replies) and agent conduct",
+    "First-contact routing (too many transfers)",
+    "Login/OTP reliability and account security",
+    "Accuracy of staff-entered complaint category (R11 was entered as Customer Service but is a billing issue)"
+  ],
+  "recommendations": [
+    "Automatically flag duplicate charges and payments with no matching order, and track every refund against the promised date.",
+    "Route any complaint about safety, fraud/account takeover, money lost or legal threats straight to a senior agent queue.",
+    "Require a delivery OTP or photo proof for high-value orders and allow customers to inspect fragile items before the rider leaves.",
+    "Push automatic tracking updates when a parcel is delayed or held, instead of waiting for the customer to complain.",
+    "Offer a callback option on the helpline and make sure every e-mail gets a human reply, not only an automated one.",
+    "Use one standard set of categories and priority rules for all staff and review agent call quality.",
+    "Investigate the kettle and blender batches and review packaging for fragile items like microwaves."
+  ],
+  "uncertainties": [
+    "R18: the complaint does not say whether the unauthorised payment has already gone through.",
+    "R16: we only have the customer's word that the address is correct.",
+    "R13: may be a product-photo expectation issue rather than a real defect.",
+    "R17: could be classed as Delivery (damage in transit) instead of Product Defect; chosen Product Defect because the item itself is broken.",
+    "R22: priority set High because medicines are involved and it is the third delay, not because of any stated medical urgency.",
+    "R13 and R16 have no rating, so satisfaction for them is unknown."
+  ]
+}

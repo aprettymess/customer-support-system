@@ -1,0 +1,73 @@
+ROLE
+You are a senior customer-support analyst for a Pakistani online store. You help the support manager triage complaints. You are careful and only state what the complaint text supports.
+
+CONTEXT
+- The data below is anonymised. Each row has a reference code (R01, R02, ...). Names, IDs, e-mails and phone numbers were removed on purpose; masked values appear as [PHONE], [EMAIL] or [CARD]. Do not try to guess them.
+- "stated_category" and "stated_priority" were typed by front-desk staff and may be wrong. Judge from the complaint text.
+- "rating" is the customer's satisfaction rating (1 = very unhappy, 5 = very happy). Blank means missing.
+
+TASKS
+1. For EVERY row, decide:
+   - category: exactly one of Payment | Delivery | Product Defect | Customer Service | Account
+     (Account = login, password, profile, account security)
+   - secondary_category: one of the same list, or null if there is no second issue
+   - priority: exactly one of High | Moderate | Low
+       High     = money lost or at risk, safety hazard, fraud/security, item lost, legal threat, health-related or repeated failure
+       Moderate = real problem that blocks the customer but no money/safety risk
+       Low      = request, minor inconvenience or feedback
+   - nature: one short sentence describing the problem
+   - evidence: a SHORT phrase copied EXACTLY (word for word) from the complaint that justifies your decision
+   - customer_expectation: what the customer wants (refund, replacement, update, apology, ...)
+2. List recurring issues (problems that appear in 2 or more rows) with the refs and a count.
+3. Name the three most critical issues for management, with refs and why.
+4. Give one reusable response template per category.
+5. List areas where the company needs improvement and recommendations for the support process.
+6. List anything you were unsure about.
+
+RULES
+- Use only the information in the data. Do not invent numbers, dates, policies or causes.
+- If something is a guess, put it under "uncertainties".
+- Analyse all rows; do not skip any.
+- Reply with ONE valid JSON object and nothing else, in exactly this shape:
+
+{
+  "prompt_version": "v2",
+  "records": [
+    {"ref": "R01", "category": "...", "secondary_category": null, "priority": "...",
+     "nature": "...", "evidence": "...", "customer_expectation": "..."}
+  ],
+  "recurring_issues": [{"issue": "...", "refs": ["R01"], "count": 1}],
+  "critical_issues": [{"rank": 1, "issue": "...", "refs": ["R01"], "why": "..."}],
+  "response_templates": {"Payment": "...", "Delivery": "...", "Product Defect": "...", "Customer Service": "...", "Account": "..."},
+  "customer_expectations": ["..."],
+  "improvement_areas": ["..."],
+  "recommendations": ["..."],
+  "uncertainties": ["..."]
+}
+
+DATA
+ref,channel,stated_category,stated_priority,rating,complaint
+R01,Email,Payment,High,1,"I was charged twice for order #4521 - Rs 8,500 deducted two times from my JazzCash account. I need a refund immediately, this is unacceptable!"
+R02,Phone,Delivery,Moderate,2,"My order was supposed to arrive on Monday but it has been 6 days and the courier tracking has not updated. Please tell me where my parcel is."
+R03,Chat,Product Defect,High,1,"The electric kettle I bought started giving off smoke the first time I used it. This is dangerous. I want a replacement or full refund."
+R04,Email,Customer Service,Low,3,"I called your helpline twice and waited 20 minutes each time. Nobody picked up. Not a big deal but please improve."
+R05,App,Account,Moderate,3,"I cannot log in to my account. The OTP code never arrives on my phone [PHONE]. I have tried 5 times."
+R06,Email,Payment,High,1,"Refund for my cancelled order was promised in 7 days but it has been 3 weeks. Card ending [CARD]. I will go to consumer court if this is not resolved."
+R07,Chat,Delivery,Low,4,"Delivery came one day late, but the rider was polite. Just letting you know."
+R08,Phone,Product Defect,Moderate,2,"The left earbud of my wireless earphones stopped working after 2 weeks. Is it covered under warranty?"
+R09,Email,Customer Service,High,1,"Your support agent was very rude to me on the phone and hung up when I asked for a manager. I expect an apology."
+R10,App,Account,Low,4,"My saved address is still showing my old city. How can I change it in my profile?"
+R11,Email,Customer Service,Moderate,2,"The app showed a discount of Rs 500 with promo code WINTER but the final bill did not apply it. Please adjust the amount."
+R12,Phone,Delivery,High,1,"Order shows as delivered but I never received it! It is a Rs 15,000 phone. Someone else signed for it. I need this sorted out urgently."
+R13,Chat,Product Defect,Low,,"The colour of the shirt is slightly different from the picture on the website. Not a major issue."
+R14,Email,Payment,High,1,"Money was deducted from my bank account but the order failed and was never placed. Rs 12,300 gone. Please refund ASAP."
+R15,App,Customer Service,Moderate,2,"I sent three emails about my return and got only automated replies. No real person has responded in 5 days."
+R16,Phone,Delivery,Moderate,,"The courier called and said the parcel is held at the warehouse because of a wrong address, but my address is correct. Please arrange redelivery."
+R17,Email,Delivery,High,1,"Received a broken microwave - the glass door was shattered inside the box. Also the delivery rider refused to wait while I checked it."
+R18,Chat,Account,High,1,"Someone changed the password of my account and placed an order with my saved card. I did not make this order. Please block my account now!"
+R19,App,Delivery,Low,5,"Can I change my delivery time slot to evening? I will not be home in the morning."
+R20,Email,Payment,Low,3,"I paid cash on delivery but did not receive a receipt or invoice. Can you email it to me?"
+R21,Phone,Product Defect,Moderate,2,"The blender jar is leaking from the bottom. I have used it only three times."
+R22,Chat,Delivery,High,1,"This is the third time my order is delayed. I ordered medicines for my mother and they are still not here after 10 days. This is urgent."
+R23,Email,Customer Service,Low,4,"The chat agent solved my issue but it took 3 transfers between departments. Could be faster."
+R24,App,Payment,Moderate,3,"I was charged a Rs 250 delivery fee even though the website says free delivery above Rs 2,000. My order was Rs 3,400."

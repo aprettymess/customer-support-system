@@ -1,0 +1,25 @@
+{
+  "prompt_version": "v3",
+  "ai_tool": "Claude (claude.ai chat)",
+  "date": "2026-12-21",
+  "responses": [
+    {"ref": "R01", "category": "Payment", "tone": "apologetic, reassuring",
+     "response": "Dear [CUSTOMER_NAME], we are very sorry that order [ORDER_ID] was charged twice to your JazzCash account. That should not have happened. We have escalated the duplicate payment to our finance team, who are checking the transaction now. They will confirm the correction and the next steps with you by e-mail. Thank you for your patience while we put this right."},
+    {"ref": "R03", "category": "Product Defect", "tone": "urgent, safety-first",
+     "response": "Dear [CUSTOMER_NAME], thank you for warning us, and we are sorry. For your safety, please unplug the kettle and do not use it again. We have escalated your case as a safety issue. Our team will contact you to collect the kettle and arrange a replacement or refund under our return policy, and the product batch is being reviewed."},
+    {"ref": "R06", "category": "Payment", "tone": "apologetic, accountable",
+     "response": "Dear [CUSTOMER_NAME], we sincerely apologise that the refund for your cancelled order [ORDER_ID] has taken much longer than we told you. You are right to be frustrated. Your case has been escalated to a senior member of our finance team, who is reviewing the refund status and will contact you directly with a clear update."},
+    {"ref": "R09", "category": "Customer Service", "tone": "apologetic, respectful",
+     "response": "Dear [CUSTOMER_NAME], we are truly sorry for how you were treated on your call. Being spoken to rudely and having the call ended is not acceptable, and we apologise. Your complaint has been passed to a support manager, who is reviewing the call and will contact you personally to hear your concern and resolve your original issue."},
+    {"ref": "R12", "category": "Delivery", "tone": "serious, reassuring",
+     "response": "Dear [CUSTOMER_NAME], we are very sorry that order [ORDER_ID] shows as delivered when you did not receive it. We have opened an investigation with our courier partner, including who signed for the parcel. Your case has been escalated, and our team will contact you with the findings and the next steps as soon as possible."},
+    {"ref": "R14", "category": "Payment", "tone": "apologetic, reassuring",
+     "response": "Dear [CUSTOMER_NAME], we are sorry that money was deducted from your bank account even though your order was not placed. We understand how worrying this is. We have escalated the failed transaction to our finance team, who are matching it with our payment records. They will confirm the outcome and next steps with you by e-mail."},
+    {"ref": "R17", "category": "Product Defect", "tone": "apologetic, safety-first",
+     "response": "Dear [CUSTOMER_NAME], we are sorry your microwave arrived with a shattered glass door. Please do not use it and take care handling the box. We have escalated your case for a return and a replacement or refund under our return policy. We have also shared your feedback about the delivery rider with our courier team."},
+    {"ref": "R18", "category": "Account", "tone": "urgent, protective",
+     "response": "Dear [CUSTOMER_NAME], thank you for reporting this quickly. We have asked our security team to lock your account and stop the order you did not place. Please also contact your bank to secure your card. Our team will contact you to verify your identity, review the activity and help you regain safe access."},
+    {"ref": "R22", "category": "Delivery", "tone": "empathetic, urgent",
+     "response": "Dear [CUSTOMER_NAME], we are very sorry that your order of medicines has been delayed again. We understand how important this is for your mother. We have marked order [ORDER_ID] as a priority case with our courier team and escalated it, and our team will contact you with a confirmed delivery update as soon as possible."}
+  ]
+}
